@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuimiHogar Lab — Inteligencia Química Preventiva</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display, Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navyDeep: '#0B132B',
+                        slateMidnight: '#1C2541',
+                        ivoryWhite: '#F8F9FA',
+                        champagneGold: '#D4AF37',
+                        softSteel: '#6B8CAE',
+                        riskDanger: '#991B1B',
+                        riskWarn: '#B45309',
+                        riskSafe: '#166534'
+                    },
+                    fontFamily: {
+                        serifDisplay: ['"Playfair Display"', 'Georgia', 'serif'],
+                        serifEditorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sansClean: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilos base y estética editorial ejecutiva */
+        body {
+            background-color: #0B132B;
+            color: #F8F9FA;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Marca de agua sutil geométrica y hexagonal */
+        .molecular-watermark {
+            background-image: radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.04) 0%, transparent 45%),
+                              radial-gradient(circle at 85% 75%, rgba(107, 140, 174, 0.06) 0%, transparent 50%);
+        }
+
+        /* Tarjetas con acabado editorial y bordes sutiles */
+        .editorial-card {
+            background: linear-gradient(145deg, rgba(28, 37, 65, 0.92), rgba(15, 23, 46, 0.96));
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(8px);
+        }
+
+        .editorial-subcard {
+            background-color: rgba(11, 19, 43, 0.65);
+            border: 1px solid rgba(107, 140, 174, 0.25);
+        }
+
+        /* Estilizado personalizado del deslizador (range slider) */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: rgba(107, 140, 174, 0.3);
+            border-radius: 999px;
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #D4AF37;
+            border: 3px solid #0B132B;
+            cursor: pointer;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45);
+            transition: transform 0.15s ease;
+        }
+
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #D4AF37;
+            border: 3px solid #0B132B;
+            cursor: pointer;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45);
+        }
+
+        /* Transiciones suaves entre pestañas */
+        .module-panel {
+            animation: fadeInPanel 0.35s ease-out forwards;
+        }
+
+        @keyframes fadeInPanel {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="molecular-watermark min-h-screen flex flex-col justify-between relative selection:bg-champagneGold selection:text-navyDeep">
+
+    <!-- Decoración molecular SVG en segundo plano (muy sutil) -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-[0.045]" aria-hidden="true">
+        <svg class="absolute -top-16 -right-16 w-[460px] h-[460px] text-champagneGold" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+            <polygon points="100,20 170,60 170,140 100,180 30,140 30,60" />
+            <polygon points="100,45 148,72 148,128 100,155 52,128 52,72" stroke-dasharray="3 3" />
+            <line x1="100" y1="20" x2="100" y2="5" />
+            <line x1="170" y1="60" x2="185" y2="50" />
+            <line x1="170" y1="140" x2="185" y2="150" />
+            <circle cx="100" cy="20" r="3.5" fill="currentColor" />
+            <circle cx="170" cy="60" r="3.5" fill="currentColor" />
+            <circle cx="170" cy="140" r="3.5" fill="currentColor" />
+            <circle cx="100" cy="180" r="3.5" fill="currentColor" />
+            <circle cx="30" cy="140" r="3.5" fill="currentColor" />
+            <circle cx="30" cy="60" r="3.5" fill="currentColor" />
+        </svg>
+        <svg class="absolute -bottom-24 -left-20 w-[420px] h-[420px] text-softSteel" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1">
+            <circle cx="100" cy="100" r="75" stroke-dasharray="4 4" />
+            <polygon points="100,40 152,70 152,130 100,160 48,130 48,70" />
+            <circle cx="100" cy="100" r="18" />
+        </svg>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14">
+
+        <!-- 1. CABECERA EDITORIAL Y PANTALLA PRINCIPAL -->
+        <header class="text-center mb-10">
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-champagneGold/35 bg-slateMidnight/70 text-champagneGold text-xs tracking-[0.2em] uppercase font-medium mb-5">
+                <span class="w-1.5 h-1.5 rounded-full bg-champagneGold"></span>
+                Guía Científica Interactiva para el Hogar
+            </div>
+
+            <!-- Título en Lettering Editorial -->
+            <h1 class="font-serifDisplay text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ivoryWhite">
+                QuimiHogar <span class="font-serifEditorial italic font-semibold text-champagneGold text-5xl sm:text-6xl lg:text-7xl">Lab</span>
+            </h1>
+
+            <p class="font-serifEditorial italic text-xl sm:text-2xl text-softSteel mt-2 tracking-wide">
+                Inteligencia Química Preventiva en el Hogar
+            </p>
+
+            <!-- Línea divisoria dorada -->
+            <div class="flex items-center justify-center gap-3 my-6">
+                <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-champagneGold/60"></span>
+                <svg class="w-4 h-4 text-champagneGold/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+                </svg>
+                <span class="h-[1px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-champagneGold/60"></span>
+            </div>
+
+            <!-- Introducción general declarativa y formal (SIN preguntas) -->
+            <div class="max-w-3xl mx-auto editorial-card rounded-2xl p-6 sm:p-7 text-left sm:text-center">
+                <p class="text-ivoryWhite/90 text-sm sm:text-base leading-relaxed font-light">
+                    <strong class="font-semibold text-champagneGold">QuimiHogar Lab</strong> es una herramienta educativa y preventiva diseñada para transformar los principios de la química cotidiana en decisiones seguras dentro del hogar. A través de tres módulos especializados, la plataforma permite verificar la compatibilidad entre productos de limpieza antes de combinarlos, calcular proporciones exactas de desinfección en medidas domésticas y aplicar protocolos responsables para el descarte de residuos químicos, protegiendo tanto la salud familiar como los recursos hídricos.
+                </p>
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN POR PESTAÑAS ENTRE LOS 3 MÓDULOS -->
+        <nav aria-label="Módulos de QuimiHogar Lab" class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
+            <button type="button" onclick="switchTab('mod1')" id="tab-mod1"
+                class="tab-btn active-tab group flex flex-col items-start text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 bg-slateMidnight border-champagneGold shadow-lg">
+                <div class="flex items-center justify-between w-full mb-1">
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-champagneGold font-semibold">Módulo 01</span>
+                    <span class="w-2 h-2 rounded-full bg-champagneGold transition-opacity" id="dot-mod1"></span>
+                </div>
+                <span class="font-serifDisplay text-lg sm:text-xl font-semibold text-ivoryWhite">ReactLab</span>
+                <span class="text-xs text-ivoryWhite/70 mt-0.5">Compatibilidad Química Doméstica</span>
+            </button>
+
+            <button type="button" onclick="switchTab('mod2')" id="tab-mod2"
+                class="tab-btn group flex flex-col items-start text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 bg-slateMidnight/45 border-softSteel/25 hover:border-champagneGold/50">
+                <div class="flex items-center justify-between w-full mb-1">
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-softSteel group-hover:text-champagneGold font-semibold transition-colors">Módulo 02</span>
+                    <span class="w-2 h-2 rounded-full bg-champagneGold opacity-0 transition-opacity" id="dot-mod2"></span>
+                </div>
+                <span class="font-serifDisplay text-lg sm:text-xl font-semibold text-ivoryWhite">DosiCalc</span>
+                <span class="text-xs text-ivoryWhite/70 mt-0.5">Calculadora de Dilución Segura</span>
+            </button>
+
+            <button type="button" onclick="switchTab('mod3')" id="tab-mod3"
+                class="tab-btn group flex flex-col items-start text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 bg-slateMidnight/45 border-softSteel/25 hover:border-champagneGold/50">
+                <div class="flex items-center justify-between w-full mb-1">
+                    <span class="text-[11px] uppercase tracking-[0.18em] text-softSteel group-hover:text-champagneGold font-semibold transition-colors">Módulo 03</span>
+                    <span class="w-2 h-2 rounded-full bg-champagneGold opacity-0 transition-opacity" id="dot-mod3"></span>
+                </div>
+                <span class="font-serifDisplay text-lg sm:text-xl font-semibold text-ivoryWhite">EcoResiduo</span>
+                <span class="text-xs text-ivoryWhite/70 mt-0.5">Gestión de Residuos Químicos</span>
+            </button>
+        </nav>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 01: REACTLAB (COMPATIBILIDAD QUÍMICA DOMÉSTICA)                -->
+        <!-- ===================================================================== -->
+        <section id="panel-mod1" class="module-panel editorial-card rounded-2xl p-6 sm:p-8 lg:p-10">
+            <!-- Cabecera del módulo y Dato Clave -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-7 border-b border-softSteel/20">
+                <div class="lg:col-span-7">
+                    <span class="text-xs uppercase tracking-[0.2em] text-champagneGold font-semibold">Módulo 01 • Prevención de Mezclas</span>
+                    <h2 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-ivoryWhite mt-1">
+                        ReactLab: <span class="font-serifEditorial italic font-normal text-champagneGold text-3xl sm:text-4xl">Compatibilidad Química Doméstica</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-ivoryWhite/80 mt-3 leading-relaxed">
+                        Este módulo analiza qué ocurre a nivel molecular cuando se juntan dos productos comunes de limpieza en casa. Permite anticipar si la combinación es segura, si pierde su efecto limpiador o si libera gases tóxicos que irritan los pulmones y los ojos.
+                    </p>
+                </div>
+
+                <!-- Recuadro Dato Clave -->
+                <div class="lg:col-span-5 editorial-subcard rounded-xl p-5 border-l-4 border-l-champagneGold flex flex-col justify-center">
+                    <div class="flex items-center gap-2 text-champagneGold text-xs font-semibold uppercase tracking-wider mb-1.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Dato Clave para el Hogar
+                    </div>
+                    <p class="text-xs sm:text-sm text-ivoryWhite/85 leading-relaxed">
+                        Mezclar dos limpiadores distintos <strong>no aumenta el poder de desinfección</strong>. Al contrario, la lejía (hipoclorito de sodio) reacciona con ácidos o amoníaco produciendo vapores invisibles que pueden causar dificultad respiratoria en pocos minutos, especialmente en baños o cocinas cerradas.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Controles y Resultados del Módulo 01 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-7">
+                <!-- Columna Izquierda: Selectores -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div>
+                        <label for="chemA" class="block text-xs uppercase tracking-wider text-softSteel font-semibold mb-2">
+                            Primer Producto (Sustancia A)
+                        </label>
+                        <select id="chemA" class="w-full bg-navyDeep border border-softSteel/40 rounded-xl px-4 py-3.5 text-sm text-ivoryWhite focus:outline-none focus:border-champagneGold transition">
+                            <option value="lejia" selected>Lejía (Hipoclorito de sodio - NaClO)</option>
+                            <option value="vinagre">Vinagre (Ácido acético - CH₃COOH)</option>
+                            <option value="amoniaco">Amoníaco (NH₃)</option>
+                            <option value="alcohol">Alcohol etílico (C₂H₅OH)</option>
+                            <option value="oxigenada">Agua oxigenada (Peróxido de hidrógeno - H₂O₂)</option>
+                            <option value="bicarbonato">Bicarbonato de sodio (NaHCO₃)</option>
+                            <option value="muriatico">Ácido muriático (Ácido clorhídrico - HCl)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center justify-center">
+                        <span class="px-3 py-1 rounded-full bg-navyDeep border border-champagneGold/30 text-champagneGold font-serifEditorial italic text-lg">
+                            + combinado con +
+                        </span>
+                    </div>
+
+                    <div>
+                        <label for="chemB" class="block text-xs uppercase tracking-wider text-softSteel font-semibold mb-2">
+                            Segundo Producto (Sustancia B)
+                        </label>
+                        <select id="chemB" class="w-full bg-navyDeep border border-softSteel/40 rounded-xl px-4 py-3.5 text-sm text-ivoryWhite focus:outline-none focus:border-champagneGold transition">
+                            <option value="lejia">Lejía (Hipoclorito de sodio - NaClO)</option>
+                            <option value="vinagre" selected>Vinagre (Ácido acético - CH₃COOH)</option>
+                            <option value="amoniaco">Amoníaco (NH₃)</option>
+                            <option value="alcohol">Alcohol etílico (C₂H₅OH)</option>
+                            <option value="oxigenada">Agua oxigenada (Peróxido de hidrógeno - H₂O₂)</option>
+                            <option value="bicarbonato">Bicarbonato de sodio (NaHCO₃)</option>
+                            <option value="muriatico">Ácido muriático (Ácido clorhídrico - HCl)</option>
+                        </select>
+                    </div>
+
+                    <button type="button" onclick="evaluateCompatibility()"
+                        class="w-full py-3.5 px-6 rounded-xl bg-champagneGold hover:bg-[#c39f2e] text-navyDeep font-semibold text-sm tracking-wide transition shadow-md cursor-pointer">
+                        Evaluar Compatibilidad
+                    </button>
+                </div>
+
+                <!-- Columna Derecha: Panel de Resultados -->
+                <div class="lg:col-span-7" id="reactlab-result">
+                    <!-- Se llena dinámicamente por JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 02: DOSICALC (CALCULADORA DE DILUCIÓN SEGURA)                  -->
+        <!-- ===================================================================== -->
+        <section id="panel-mod2" class="module-panel hidden editorial-card rounded-2xl p-6 sm:p-8 lg:p-10">
+            <!-- Cabecera del módulo y Dato Clave -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-7 border-b border-softSteel/20">
+                <div class="lg:col-span-7">
+                    <span class="text-xs uppercase tracking-[0.2em] text-champagneGold font-semibold">Módulo 02 • Proporciones Exactas</span>
+                    <h2 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-ivoryWhite mt-1">
+                        DosiCalc: <span class="font-serifEditorial italic font-normal text-champagneGold text-3xl sm:text-4xl">Calculadora de Dilución Segura</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-ivoryWhite/80 mt-3 leading-relaxed">
+                        Este módulo calcula exactamente cuánto desinfectante puro debes mezclar con agua según la tarea del hogar. Traduce las fórmulas de concentración química a medidas prácticas como tapitas de botella o cucharaditas.
+                    </p>
+                </div>
+
+                <!-- Recuadro Dato Clave -->
+                <div class="lg:col-span-5 editorial-subcard rounded-xl p-5 border-l-4 border-l-champagneGold flex flex-col justify-center">
+                    <div class="flex items-center gap-2 text-champagneGold text-xs font-semibold uppercase tracking-wider mb-1.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Dato Clave sobre Diluciones
+                    </div>
+                    <p class="text-xs sm:text-sm text-ivoryWhite/85 leading-relaxed">
+                        Echar desinfectante "al ojo" tiene dos riesgos: si pones muy poco, <strong>no elimina virus ni bacterias</strong>; si pones demasiado, irrita tu piel, daña las superficies y libera vapores innecesarios. Usar la medida exacta protege tu salud y ahorra producto.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Controles y Resultados del Módulo 02 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-7">
+                <!-- Columna Izquierda: Controles -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <label for="dilutionGoal" class="block text-xs uppercase tracking-wider text-softSteel font-semibold mb-2">
+                            Objetivo de Desinfección
+                        </label>
+                        <select id="dilutionGoal" onchange="calculateDilution()"
+                            class="w-full bg-navyDeep border border-softSteel/40 rounded-xl px-4 py-3.5 text-sm text-ivoryWhite focus:outline-none focus:border-champagneGold transition">
+                            <option value="frutas" selected>Desinfección de frutas y verduras (0.01% NaClO)</option>
+                            <option value="pisos">Limpieza general de pisos y superficies (0.1% NaClO)</option>
+                            <option value="banos">Desinfección profunda de baños (0.5% NaClO)</option>
+                            <option value="manos">Desinfección de manos con alcohol (70% etanol desde 96%)</option>
+                        </select>
+                    </div>
+
+                    <div id="bleach-conc-wrapper" class="editorial-subcard rounded-xl p-4">
+                        <div class="flex items-center justify-between text-xs text-ivoryWhite/80">
+                            <span>Concentración comercial de referencia:</span>
+                            <span id="baseConcLabel" class="font-semibold text-champagneGold">Lejía comercial al 5%</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="totalVolume" class="text-xs uppercase tracking-wider text-softSteel font-semibold">
+                                Cantidad total de mezcla a preparar
+                            </label>
+                            <span id="volumeDisplay" class="text-sm font-bold text-champagneGold bg-navyDeep px-3 py-1 rounded-lg border border-champagneGold/30">
+                                1.0 L (1,000 mL)
+                            </span>
+                        </div>
+                        <input type="range" id="totalVolume" min="0.5" max="20" step="0.5" value="1" oninput="calculateDilution()">
+                        <div class="flex justify-between text-[11px] text-ivoryWhite/50 mt-1.5">
+                            <span>0.5 L (Atomizador)</span>
+                            <span>10 L (Balde)</span>
+                            <span>20 L (Bidón)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Resultados de Dilución -->
+                <div class="lg:col-span-7" id="dosicalc-result">
+                    <!-- Se llena dinámicamente por JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MÓDULO 03: ECORESIDUO (GESTIÓN DE RESIDUOS QUÍMICOS DOMÉSTICOS)        -->
+        <!-- ===================================================================== -->
+        <section id="panel-mod3" class="module-panel hidden editorial-card rounded-2xl p-6 sm:p-8 lg:p-10">
+            <!-- Cabecera del módulo y Dato Clave -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-7 border-b border-softSteel/20">
+                <div class="lg:col-span-7">
+                    <span class="text-xs uppercase tracking-[0.2em] text-champagneGold font-semibold">Módulo 03 • Cuidado Ambiental</span>
+                    <h2 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-ivoryWhite mt-1">
+                        EcoResiduo: <span class="font-serifEditorial italic font-normal text-champagneGold text-3xl sm:text-4xl">Gestión de Residuos Químicos Domésticos</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-ivoryWhite/80 mt-3 leading-relaxed">
+                        Este módulo estima cuánta agua limpia puedes salvar al no arrojar desechos químicos cotidianos por el desagüe o la basura común, entregándote una guía sencilla para almacenarlos y entregarlos de forma segura.
+                    </p>
+                </div>
+
+                <!-- Recuadro Dato Clave -->
+                <div class="lg:col-span-5 editorial-subcard rounded-xl p-5 border-l-4 border-l-champagneGold flex flex-col justify-center">
+                    <div class="flex items-center gap-2 text-champagneGold text-xs font-semibold uppercase tracking-wider mb-1.5">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Dato Clave sobre el Agua
+                    </div>
+                    <p class="text-xs sm:text-sm text-ivoryWhite/85 leading-relaxed">
+                        Las tuberías domésticas llevan el agua hacia plantas de tratamiento que <strong>no pueden filtrar aceites, metales pesados ni medicamentos</strong>. Un solo litro de aceite de cocina vertido al lavadero contamina hasta 1,000 litros de agua limpia.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Controles y Resultados del Módulo 03 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-7">
+                <!-- Columna Izquierda: Controles -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <label for="wasteType" class="block text-xs uppercase tracking-wider text-softSteel font-semibold mb-2">
+                            Tipo de Residuo Doméstico
+                        </label>
+                        <select id="wasteType" onchange="updateWasteUnitAndCalculate()"
+                            class="w-full bg-navyDeep border border-softSteel/40 rounded-xl px-4 py-3.5 text-sm text-ivoryWhite focus:outline-none focus:border-champagneGold transition">
+                            <option value="aceite" selected>Aceite usado de cocina (triglicéridos)</option>
+                            <option value="pilas">Pilas y baterías alcalinas (metales pesados: Zn, Mn, Hg/Li)</option>
+                            <option value="medicamentos">Medicamentos vencidos (compuestos farmacéuticos activos)</option>
+                            <option value="envases">Envases de lejía o desinfectantes (hipoclorito residual)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="wasteAmount" id="wasteAmountLabel" class="text-xs uppercase tracking-wider text-softSteel font-semibold">
+                                Cantidad acumulada (Litros)
+                            </label>
+                            <span id="wasteAmountDisplay" class="text-sm font-bold text-champagneGold bg-navyDeep px-3 py-1 rounded-lg border border-champagneGold/30">
+                                2 Litros
+                            </span>
+                        </div>
+                        <input type="range" id="wasteAmount" min="1" max="20" step="1" value="2" oninput="calculateWaste()">
+                        <div class="flex justify-between text-[11px] text-ivoryWhite/50 mt-1.5">
+                            <span>1</span>
+                            <span>10</span>
+                            <span>20</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Resultados Ambientales -->
+                <div class="lg:col-span-7" id="ecoresiduo-result">
+                    <!-- Se llena dinámicamente por JavaScript -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 5. PIE DE PÁGINA FORMAL -->
+    <footer class="relative z-10 border-t border-champagneGold/20 bg-navyDeep/90 py-6 px-4 text-center">
+        <p class="text-xs sm:text-sm text-ivoryWhite/75 tracking-wide">
+            <span class="font-serifDisplay font-semibold text-champagneGold">QuimiHogar Lab</span> &bull; Proyecto Cooperativo de Química — Solución Tecnológica Preventiva
+        </p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT INTERACTIVA                                         -->
+    <!-- ===================================================================== -->
+    <script>
+        // -----------------------------------------------------------------------
+        // NAVEGACIÓN ENTRE PESTAÑAS
+        // -----------------------------------------------------------------------
+        function switchTab(modId) {
+            const modules = ['mod1', 'mod2', 'mod3'];
+            modules.forEach(id => {
+                const panel = document.getElementById('panel-' + id);
+                const btn = document.getElementById('tab-' + id);
+                const dot = document.getElementById('dot-' + id);
+                const label = btn.querySelector('span:first-child');
+
+                if (id === modId) {
+                    panel.classList.remove('hidden');
+                    btn.classList.remove('bg-slateMidnight/45', 'border-softSteel/25');
+                    btn.classList.add('bg-slateMidnight', 'border-champagneGold', 'shadow-lg');
+                    dot.classList.remove('opacity-0');
+                    label.classList.remove('text-softSteel');
+                    label.classList.add('text-champagneGold');
+                } else {
+                    panel.classList.add('hidden');
+                    btn.classList.add('bg-slateMidnight/45', 'border-softSteel/25');
+                    btn.classList.remove('bg-slateMidnight', 'border-champagneGold', 'shadow-lg');
+                    dot.classList.add('opacity-0');
+                    label.classList.add('text-softSteel');
+                    label.classList.remove('text-champagneGold');
+                }
+            });
+        }
+
+        // -----------------------------------------------------------------------
+        // MÓDULO 01: BASE DE DATOS Y EVALUACIÓN DE COMPATIBILIDAD QUÍMICA
+        // -----------------------------------------------------------------------
+        const chemicalNames = {
+            lejia: "Lejía (NaClO)",
+            vinagre: "Vinagre (CH₃COOH)",
+            amoniaco: "Amoníaco (NH₃)",
+            alcohol: "Alcohol etílico (C₂H₅OH)",
+            oxigenada: "Agua oxigenada (H₂O₂)",
+            bicarbonato: "Bicarbonato de sodio (NaHCO₃)",
+            muriatico: "Ácido muriático (HCl)"
+        };
+
+        const reactionsData = {
+            "lejia+vinagre": {
+                level: "danger",
+                badge: "PELIGRO CRÍTICO • NO MEZCLAR",
+                title: "Liberación de Gas Cloro Tóxico",
+                equation: "NaClO + 2 CH₃COOH → Cl₂ (gas)↑ + H₂O + 2 CH₃COONa",
+                simpleMeaning: "Al juntar lejía con un ácido suave como el vinagre, el cloro líquido de la botella se transforma en gas cloro amarillo-verdoso que sube al aire. Al respirarlo, quema e irrita la garganta, la nariz y los pulmones.",
+                steps: [
+                    "Nunca mezcles lejía con vinagre en el mismo balde o atomizador.",
+                    "Si ya los mezclaste por accidente, sal inmediatamente de la habitación y abre ventanas y puertas desde afuera.",
+                    "Si deseas usar ambos para limpiar, aplica primero uno, enjuaga con abundante agua limpia y espera 15 minutos antes de usar el otro."
+                ]
+            },
+            "lejia+muriatico": {
+                level: "danger",
+                badge: "PELIGRO CRÍTICO • REACCIÓN VIOLENTA",
+                title: "Emanación Intensa de Gas Cloro",
+                equation: "NaClO + 2 HCl → Cl₂ (gas)↑ + NaCl + H₂O",
+                simpleMeaning: "El ácido muriático es muy fuerte; al tocar la lejía provoca una reacción inmediata que libera grandes cantidades de gas cloro altamente tóxico. Puede causar asfixia, lagrimeo intenso y lesiones respiratorias graves.",
+                steps: [
+                    "Jamás combines desinfectantes clorados con limpiadores de sarro o ácido muriático.",
+                    "Evacúa el baño o cocina de inmediato sin respirar profundo y ventila el ambiente.",
+                    "Acude a un centro de salud si sientes ardor en el pecho, tos persistente o mareos."
+                ]
+            },
+            "amoniaco+lejia": {
+                level: "danger",
+                badge: "PELIGRO CRÍTICO • GAS ASFIXIANTE",
+                title: "Formación de Vapores de Cloramina",
+                equation: "NaClO + NH₃ → NH₂Cl (gas)↑ + NaOH",
+                simpleMeaning: "La lejía reacciona con el amoníaco (presente en muchos limpiavidrios y desengrasantes) formando un gas llamado cloramina. Este vapor irrita severamente los ojos y las vías respiratorias.",
+                steps: [
+                    "Revisa las etiquetas y evita juntar lejía con limpiadores multiusos o amoníaco.",
+                    "Ten precaución al limpiar con lejía zonas con orina de mascotas, ya que la orina contiene amoníaco.",
+                    "Ventila el lugar de inmediato y lava con agua abundante si hubo contacto con la piel."
+                ]
+            },
+            "alcohol+lejia": {
+                level: "danger",
+                badge: "PELIGRO CRÍTICO • VAPORES TÓXICOS",
+                title: "Generación de Cloroformo",
+                equation: "3 NaClO + C₂H₅OH → CHCl₃ (gas)↑ + NaHCO₂ + 2 NaOH + H₂O",
+                simpleMeaning: "Cuando la lejía entra en contacto con alcohol, ambos se transforman en cloroformo y otros compuestos clorados que flotan en el aire. Respirarlos provoca mareos, dolor de cabeza y afectación al sistema nervioso.",
+                steps: [
+                    "No agregues alcohol a tu solución de agua con lejía.",
+                    "Guarda las botellas de lejía y alcohol en estantes separados y bien etiquetados.",
+                    "Usa cada desinfectante por separado y en espacios con buena circulación de aire."
+                ]
+            },
+            "lejia+oxigenada": {
+                level: "danger",
+                badge: "PELIGRO • REACCIÓN EXOTÉRMICA",
+                title: "Liberación Rápida de Oxígeno y Calor",
+                equation: "NaClO + H₂O₂ → NaCl + H₂O + O₂ (gas)↑",
+                simpleMeaning: "Aunque parece solo burbujear, esta mezcla libera mucho gas oxígeno de golpe y genera calor. Si se hace en una botella cerrada puede hacerla estallar, además de anular el poder desinfectante de ambos productos.",
+                steps: [
+                    "Evita mezclar agua oxigenada con lejía dentro de envases cerrados o atomizadores.",
+                    "Utiliza cada producto de forma independiente según la superficie que necesites tratar."
+                ]
+            },
+            "oxigenada+vinagre": {
+                level: "warn",
+                badge: "PRECAUCIÓN • COMPUESTO CORROSIVO",
+                title: "Formación de Ácido Peracético",
+                equation: "H₂O₂ + CH₃COOH ⇌ CH₃COOOH + H₂O",
+                simpleMeaning: "Al unir agua oxigenada con vinagre se crea una sustancia llamada ácido peracético, mucho más fuerte e irritante que ambos productos por separado. Puede quemar la piel, los ojos y dañar superficies delicadas.",
+                steps: [
+                    "No los mezcles dentro de un mismo recipiente.",
+                    "Si los usas uno después del otro para desinfectar, usa guantes y enjuaga con agua entre cada aplicación."
+                ]
+            },
+            "bicarbonato+vinagre": {
+                level: "warn",
+                badge: "SEGURO PERO INEFICAZ • SE NEUTRALIZAN",
+                title: "Neutralización Ácido-Base con Efervescencia",
+                equation: "NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂ (gas)↑",
+                simpleMeaning: "Las burbujas que ves son dióxido de carbono (el mismo gas de las bebidas gaseosas). No es tóxico, pero el vinagre (ácido) y el bicarbonato (base) se anulan entre sí, dejando prácticamente agua con sal que ya no desinfecta.",
+                steps: [
+                    "Es seguro manipularlo, pero nunca lo guardes en una botella cerrada porque el gas puede reventar el envase.",
+                    "Para limpiar mejor, úsalos por separado: primero el bicarbonato para fregar y luego el vinagre para dar brillo."
+                ]
+            },
+            "bicarbonato+lejia": {
+                level: "warn",
+                badge: "PRECAUCIÓN LEVE • PIERDE EFECTIVIDAD",
+                title: "Alteración del Equilibrio de la Lejía",
+                equation: "NaClO + NaHCO₃ → Solución alcalina tamponada",
+                simpleMeaning: "No libera gases peligrosos de inmediato, pero cambia el nivel de acidez (pH) que la lejía necesita para matar microbios con rapidez, haciendo que dure menos tiempo activa.",
+                steps: [
+                    "Diluye la lejía únicamente en agua fría de caño para mantener su máximo poder desinfectante.",
+                    "Usa guantes domésticos para evitar que la mezcla reseque tus manos."
+                ]
+            },
+            "alcohol+vinagre": {
+                level: "safe",
+                badge: "COMPATIBLE • USO SEGURO",
+                title: "Mezcla Limpiavidrios Estable",
+                equation: "C₂H₅OH + CH₃COOH → Disolución homogénea estable",
+                simpleMeaning: "El alcohol y el vinagre se disuelven juntos sin formar gases tóxicos ni sustancias peligrosas. Se evaporan rápido y ayudan a remover grasa ligera y marcas en vidrios.",
+                steps: [
+                    "Puedes usar esta mezcla diluida en agua para limpiar espejos o ventanas.",
+                    "Mantenla alejada del fuego o chispas porque el alcohol es inflamable."
+                ]
+            },
+            "alcohol+bicarbonato": {
+                level: "safe",
+                badge: "COMPATIBLE • SIN REACCIÓN PELIGROSA",
+                title: "Suspensión Limpiadora Estable",
+                equation: "C₂H₅OH + NaHCO₃ → Mezcla física sin reacción tóxica",
+                simpleMeaning: "El bicarbonato no se disuelve del todo en alcohol, formando una pasta suave que no libera gases ni compuestos dañinos.",
+                steps: [
+                    "Úsala con un paño suave para limpiar manchas superficiales en plásticos o acero.",
+                    "Mantén el recipiente lejos de fuentes de calor."
+                ]
+            }
+        };
+
+        function evaluateCompatibility() {
+            const a = document.getElementById('chemA').value;
+            const b = document.getElementById('chemB').value;
+            const resultContainer = document.getElementById('reactlab-result');
+
+            if (a === b) {
+                resultContainer.innerHTML = `
+                    <div class="editorial-subcard rounded-2xl p-6 border border-softSteel/30 h-full flex flex-col justify-center">
+                        <span class="inline-block w-fit px-3 py-1 rounded-full text-xs font-semibold tracking-wider bg-softSteel/20 text-ivoryWhite mb-3">
+                            MISMA SUSTANCIA SELECCIONADA
+                        </span>
+                        <h3 class="font-serifDisplay text-xl font-bold text-ivoryWhite">
+                            ${chemicalNames[a]} + ${chemicalNames[b]}
+                        </h3>
+                        <p class="text-sm text-ivoryWhite/80 mt-2 leading-relaxed">
+                            Has elegido el mismo producto en ambos selectores. No ocurre ninguna reacción química nueva; sin embargo, recuerda diluirlo siempre en agua fría según las indicaciones de seguridad.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            const key1 = `${a}+${b}`;
+            const key2 = `${b}+${a}`;
+            const info = reactionsData[key1] || reactionsData[key2] || {
+                level: "warn",
+                badge: "PRECAUCIÓN • EVITAR MEZCLAR",
+                title: "Combinación Comercial No Recomendada",
+                equation: `${chemicalNames[a]} + ${chemicalNames[b]} → Subproductos no controlados`,
+                simpleMeaning: "Los productos de limpieza comerciales contienen perfumes, colorantes y conservantes adicionales que al juntarse pueden irritar la piel o anular su efecto limpiador.",
+                steps: [
+                    "Aplica siempre un solo producto de limpieza a la vez.",
+                    "Enjuaga la superficie con agua limpia antes de aplicar un producto diferente."
+                ]
+            };
+
+            let badgeClasses = "";
+            let borderClasses = "";
+            if (info.level === "danger") {
+                badgeClasses = "bg-riskDanger text-ivoryWhite border border-red-400/30";
+                borderClasses = "border-riskDanger/70";
+            } else if (info.level === "warn") {
+                badgeClasses = "bg-riskWarn text-ivoryWhite border border-amber-300/30";
+                borderClasses = "border-riskWarn/70";
+            } else {
+                badgeClasses = "bg-riskSafe text-ivoryWhite border border-emerald-300/30";
+                borderClasses = "border-riskSafe/70";
+            }
+
+            resultContainer.innerHTML = `
+                <div class="editorial-subcard rounded-2xl p-6 border ${borderClasses} space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3.5 py-1 rounded-full text-xs font-bold tracking-wider ${badgeClasses}">
+                            ${info.badge}
+                        </span>
+                        <span class="text-xs text-ivoryWhite/60">
+                            ${chemicalNames[a]} + ${chemicalNames[b]}
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 class="font-serifDisplay text-xl sm:text-2xl font-bold text-ivoryWhite">
+                            ${info.title}
+                        </h3>
+                    </div>
+
+                    <!-- Ecuación Química -->
+                    <div class="bg-navyDeep/90 rounded-xl p-4 border border-champagneGold/25">
+                        <span class="block text-[11px] uppercase tracking-widest text-champagneGold font-semibold mb-1">
+                            Ecuación Química Balanceada
+                        </span>
+                        <p class="font-mono text-sm sm:text-base text-ivoryWhite font-medium overflow-x-auto">
+                            ${info.equation}
+                        </p>
+                    </div>
+
+                    <!-- Explicación en palabras simples -->
+                    <div class="bg-slateMidnight/60 rounded-xl p-4 border border-softSteel/25">
+                        <span class="block text-xs font-semibold text-champagneGold mb-1">
+                            ¿Qué significa esta fórmula en palabras simples?
+                        </span>
+                        <p class="text-xs sm:text-sm text-ivoryWhite/90 leading-relaxed">
+                            ${info.simpleMeaning}
+                        </p>
+                    </div>
+
+                    <!-- Protocolo de acción paso a paso -->
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-softSteel font-semibold mb-2.5">
+                            Protocolo de Acción en Casa
+                        </span>
+                        <ul class="space-y-2">
+                            ${info.steps.map((step, idx) => `
+                                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-ivoryWhite/85">
+                                    <span class="w-5 h-5 rounded-full bg-champagneGold/20 text-champagneGold text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                        ${idx + 1}
+                                    </span>
+                                    <span>${step}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        // -----------------------------------------------------------------------
+        // MÓDULO 02: CÁLCULO DE DILUCIÓN SEGURA (C1 * V1 = C2 * V2)
+        // -----------------------------------------------------------------------
+        const dilutionConfigs = {
+            frutas: {
+                name: "Desinfección de frutas y verduras",
+                c1: 5.0,
+                c2: 0.01,
+                baseLabel: "Lejía comercial al 5% (NaClO)",
+                formulaText: "5.0% · V₁ = 0.01% · V₂",
+                time: "Sumergir durante 5 minutos y luego enjuagar con agua potable limpia.",
+                ventilation: "No requiere ventilación especial; usar siempre lejía apta para desinfección de alimentos (sin aromas ni detergente)."
+            },
+            pisos: {
+                name: "Limpieza general de pisos y superficies",
+                c1: 5.0,
+                c2: 0.1,
+                baseLabel: "Lejía comercial al 5% (NaClO)",
+                formulaText: "5.0% · V₁ = 0.1% · V₂",
+                time: "Dejar actuar entre 3 y 5 minutos sobre la superficie limpia y pasar un paño húmedo.",
+                ventilation: "Mantener una ventana o puerta abierta mientras trapeas o limpias."
+            },
+            banos: {
+                name: "Desinfección profunda de baños",
+                c1: 5.0,
+                c2: 0.5,
+                baseLabel: "Lejía comercial al 5% (NaClO)",
+                formulaText: "5.0% · V₁ = 0.5% · V₂",
+                time: "Dejar actuar durante 10 minutos sobre inodoros o lavatorios y enjuagar con agua.",
+                ventilation: "Abrir ventanas o encender el extractor del baño y usar guantes protectores."
+            },
+            manos: {
+                name: "Desinfección de manos con alcohol",
+                c1: 96.0,
+                c2: 70.0,
+                baseLabel: "Alcohol medicinal puro al 96% (Etanol)",
+                formulaText: "96% · V₁ = 70% · V₂",
+                time: "Frotar las manos durante 20 a 30 segundos hasta que se sequen por completo; no requiere enjuague.",
+                ventilation: "Preparar lejos de llamas, hornillas encendidas o chispas porque el alcohol es inflamable."
+            }
+        };
+
+        function calculateDilution() {
+            const goalKey = document.getElementById('dilutionGoal').value;
+            const totalLiters = parseFloat(document.getElementById('totalVolume').value);
+            const totalMl = totalLiters * 1000;
+            const cfg = dilutionConfigs[goalKey];
+
+            document.getElementById('baseConcLabel').textContent = cfg.baseLabel;
+            document.getElementById('volumeDisplay').textContent = `${totalLiters.toFixed(1)} L (${totalMl.toLocaleString('es-PE')} mL)`;
+
+            // Fórmula C1 * V1 = C2 * V2  =>  V1 = (C2 * V2) / C1
+            const v1Ml = (cfg.c2 * totalMl) / cfg.c1;
+            const waterMl = totalMl - v1Ml;
+
+            // Equivalencias prácticas cotidianas (1 tapita estándar = 10 mL, 1 cucharadita rasa = 5 mL)
+            const caps = (v1Ml / 10).toFixed(1);
+            const teaspoons = (v1Ml / 5).toFixed(1);
+
+            let practicalText = "";
+            if (v1Ml < 10) {
+                practicalText = `Equivale aproximadamente a <strong>${teaspoons} cucharaditas rasas</strong> (o ${caps} tapitas estándar de botella).`;
+            } else {
+                practicalText = `Equivale aproximadamente a <strong>${caps} tapitas estándar de botella</strong> (o ${teaspoons} cucharaditas rasas).`;
+            }
+
+            const resultContainer = document.getElementById('dosicalc-result');
+            resultContainer.innerHTML = `
+                <div class="editorial-subcard rounded-2xl p-6 border border-champagneGold/30 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3.5 py-1 rounded-full text-xs font-bold tracking-wider bg-riskSafe text-ivoryWhite border border-emerald-300/30">
+                            DOSIS EXACTA CALCULADA
+                        </span>
+                        <span class="text-xs text-ivoryWhite/60">${cfg.name}</span>
+                    </div>
+
+                    <!-- Resultados en Mililitros -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-navyDeep/90 rounded-xl p-4 border border-champagneGold/35">
+                            <span class="block text-[11px] uppercase tracking-wider text-champagneGold font-semibold">
+                                1. Producto puro a medir (V₁)
+                            </span>
+                            <p class="font-serifDisplay text-2xl sm:text-3xl font-bold text-ivoryWhite mt-1">
+                                ${v1Ml.toFixed(1)} mL
+                            </p>
+                            <p class="text-xs text-ivoryWhite/75 mt-1.5 leading-relaxed">
+                                ${practicalText}
+                            </p>
+                        </div>
+
+                        <div class="bg-navyDeep/90 rounded-xl p-4 border border-softSteel/30">
+                            <span class="block text-[11px] uppercase tracking-wider text-softSteel font-semibold">
+                                2. Agua limpia a agregar
+                            </span>
+                            <p class="font-serifDisplay text-2xl sm:text-3xl font-bold text-ivoryWhite mt-1">
+                                ${waterMl.toFixed(1)} mL
+                            </p>
+                            <p class="text-xs text-ivoryWhite/75 mt-1.5 leading-relaxed">
+                                Mezcla primero el agua fría y luego añade el producto puro suavemente.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Fórmula y Traducción Simple -->
+                    <div class="bg-slateMidnight/60 rounded-xl p-4 border border-softSteel/25 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs uppercase tracking-widest text-champagneGold font-semibold">
+                                Fórmula de Dilución: C₁ · V₁ = C₂ · V₂
+                            </span>
+                            <span class="font-mono text-xs text-ivoryWhite/80 bg-navyDeep px-2.5 py-1 rounded">
+                                ${cfg.formulaText}
+                            </span>
+                        </div>
+                        <div class="pt-1 border-t border-softSteel/15">
+                            <span class="block text-xs font-semibold text-champagneGold mb-1">
+                                ¿Qué significa esta fórmula en palabras simples?
+                            </span>
+                            <p class="text-xs sm:text-sm text-ivoryWhite/90 leading-relaxed">
+                                <strong>C₁ y V₁</strong> representan la fuerza y la cantidad del producto puro que sacas de la botella original, mientras que <strong>C₂ y V₂</strong> son la mezcla suave y el total de agua que vas a preparar. Esta igualdad garantiza que la mezcla final tenga la fuerza justa para desinfectar sin resultar tóxica.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Recomendaciones claras de uso -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="bg-navyDeep/60 rounded-xl p-3.5 border border-softSteel/20">
+                            <span class="block text-[11px] uppercase tracking-wider text-champagneGold font-semibold mb-1">
+                                Tiempo de Acción y Enjuague
+                            </span>
+                            <p class="text-ivoryWhite/85 leading-relaxed">${cfg.time}</p>
+                        </div>
+                        <div class="bg-navyDeep/60 rounded-xl p-3.5 border border-softSteel/20">
+                            <span class="block text-[11px] uppercase tracking-wider text-champagneGold font-semibold mb-1">
+                                Ventilación y Cuidado
+                            </span>
+                            <p class="text-ivoryWhite/85 leading-relaxed">${cfg.ventilation}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // -----------------------------------------------------------------------
+        // MÓDULO 03: GESTIÓN DE RESIDUOS QUÍMICOS DOMÉSTICOS
+        // -----------------------------------------------------------------------
+        const wasteConfigs = {
+            aceite: {
+                unitSingular: "Litro",
+                unitPlural: "Litros",
+                waterPerUnit: 1000,
+                title: "Aceite usado de cocina (Triglicéridos)",
+                chemicalExplanation: "El aceite no se disuelve en el agua y flota sobre ella formando una capa impermeable. Al llegar a ríos o mares, esa película bloquea la entrada de luz solar y oxígeno, asfixiando a los peces y plantas acuáticas.",
+                steps: [
+                    "Deja que el aceite usado se enfríe por completo en la sartén u olla antes de manipularlo.",
+                    "Viértelo usando un embudo dentro de una botella plástica limpia y seca, y ciérrala bien con tapa.",
+                    "Lleva la botella llena a un punto municipal de acopio de aceite usado para que sea reciclado en biodiésel o jabón industrial."
+                ]
+            },
+            pilas: {
+                unitSingular: "Pila / Batería",
+                unitPlural: "Pilas / Baterías",
+                waterPerUnit: 3000,
+                title: "Pilas y baterías alcalinas (Metales pesados: Zn, Mn, Hg/Li)",
+                chemicalExplanation: "Cuando la carcasa metálica de una pila se oxida en la basura, libera metales pesados tóxicos que la lluvia arrastra hacia el subsuelo, contaminando las aguas subterráneas que abastecen cultivos y ciudades.",
+                steps: [
+                    "Nunca las arrojes al tacho de basura común ni intentes quemarlas o abrirlas.",
+                    "Cubre ambos polos (+ y -) con un pedazo de cinta adhesiva para evitar que hagan cortocircuito y guárdalas en un frasco plástico seco.",
+                    "Deposítalas en los contenedores rojos o puntos autorizados de recolección de residuos electrónicos (RAEE)."
+                ]
+            },
+            medicamentos: {
+                unitSingular: "Blíster / Frasco",
+                unitPlural: "Blísteres / Frascos",
+                waterPerUnit: 500,
+                title: "Medicamentos vencidos (Compuestos farmacéuticos activos)",
+                chemicalExplanation: "Las pastillas y jarabes contienen principios químicos diseñados para alterar funciones biológicas. Si se tiran al inodoro o desagüe, pasan a los ríos y afectan el desarrollo de la fauna acuática además de generar bacterias resistentes.",
+                steps: [
+                    "No vacíes los jarabes por el lavadero ni arrojes las tabletas al inodoro.",
+                    "Mantén los medicamentos dentro de sus blísteres o frascos originales (sin tirar las cajas sueltas) en una bolsa cerrada fuera del alcance de niños.",
+                    "Entrégalos en los contenedores especiales de descarte farmacéutico ubicados en farmacias autorizadas o centros de salud."
+                ]
+            },
+            envases: {
+                unitSingular: "Envase",
+                unitPlural: "Envases",
+                waterPerUnit: 250,
+                title: "Envases de lejía o desinfectantes (Hipoclorito residual)",
+                chemicalExplanation: "Los restos concentrados de hipoclorito o tensioactivos en el fondo de las botellas vacías pueden reaccionar con otros desechos en el camión de basura o contaminar el agua si se reutilizan indebidamente.",
+                steps: [
+                    "Realiza el 'triple enjuague': llena un cuarto del envase vacío con agua limpia, agítalo y usa esa agua para limpiar el piso o el baño.",
+                    "Nunca reutilices botellas de lejía o limpiadores para guardar agua, jugos u otros alimentos.",
+                    "Aplasta el envase vacío con su etiqueta original puesta y colócalo en el contenedor de plásticos reciclables."
+                ]
+            }
+        };
+
+        function updateWasteUnitAndCalculate() {
+            const typeKey = document.getElementById('wasteType').value;
+            const cfg = wasteConfigs[typeKey];
+            document.getElementById('wasteAmountLabel').textContent = `Cantidad acumulada (${cfg.unitPlural})`;
+            calculateWaste();
+        }
+
+        function calculateWaste() {
+            const typeKey = document.getElementById('wasteType').value;
+            const amount = parseInt(document.getElementById('wasteAmount').value, 10);
+            const cfg = wasteConfigs[typeKey];
+
+            const unitText = amount === 1 ? cfg.unitSingular : cfg.unitPlural;
+            document.getElementById('wasteAmountDisplay').textContent = `${amount} ${unitText}`;
+
+            const savedWater = (amount * cfg.waterPerUnit).toLocaleString('es-PE');
+
+            const resultContainer = document.getElementById('ecoresiduo-result');
+            resultContainer.innerHTML = `
+                <div class="editorial-subcard rounded-2xl p-6 border border-champagneGold/30 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-3.5 py-1 rounded-full text-xs font-bold tracking-wider bg-riskSafe text-ivoryWhite border border-emerald-300/30">
+                            IMPACTO HÍDRICO EVITADO
+                        </span>
+                        <span class="text-xs text-ivoryWhite/60">${cfg.title}</span>
+                    </div>
+
+                    <!-- Indicador destacado de impacto -->
+                    <div class="bg-navyDeep/90 rounded-xl p-5 border border-champagneGold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="block text-xs uppercase tracking-wider text-champagneGold font-semibold">
+                                Agua limpia protegida de contaminación
+                            </span>
+                            <p class="font-serifDisplay text-3xl sm:text-4xl font-bold text-ivoryWhite mt-1">
+                                ${savedWater} <span class="font-serifEditorial italic text-2xl text-champagneGold font-normal">Litros de agua</span>
+                            </p>
+                        </div>
+                        <div class="text-xs text-ivoryWhite/70 sm:text-right max-w-[200px]">
+                            Al gestionar correctamente <strong>${amount} ${unitText.toLowerCase()}</strong> en lugar de desecharlos al caño o basura común.
+                        </div>
+                    </div>
+
+                    <!-- Sustento químico en palabras simples -->
+                    <div class="bg-slateMidnight/60 rounded-xl p-4 border border-softSteel/25">
+                        <span class="block text-xs font-semibold text-champagneGold mb-1">
+                            ¿Qué pasa químicamente si lo botas al caño o basura común?
+                        </span>
+                        <p class="text-xs sm:text-sm text-ivoryWhite/90 leading-relaxed">
+                            ${cfg.chemicalExplanation}
+                        </p>
+                    </div>
+
+                    <!-- Guía práctica en 3 pasos -->
+                    <div>
+                        <span class="block text-xs uppercase tracking-wider text-softSteel font-semibold mb-2.5">
+                            Guía Práctica en 3 Pasos para Casa
+                        </span>
+                        <div class="space-y-2.5">
+                            ${cfg.steps.map((step, i) => `
+                                <div class="flex items-start gap-3 bg-navyDeep/55 p-3 rounded-xl border border-softSteel/15 text-xs sm:text-sm text-ivoryWhite/85">
+                                    <span class="w-6 h-6 rounded-full bg-champagneGold text-navyDeep font-bold text-xs flex items-center justify-center shrink-0">
+                                        ${i + 1}
+                                    </span>
+                                    <span class="leading-relaxed">${step}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Inicializar resultados por defecto al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            evaluateCompatibility();
+            calculateDilution();
+            updateWasteUnitAndCalculate();
+        });
+    </script>
+</body>
+</html>
